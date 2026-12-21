@@ -26,6 +26,42 @@ or the containing module has to be passed to the Faker constructor (examples bel
     # Module generators available - may be called
     f.plant_name()
 
+### Brasil (pt_BR)
+
+Flora, geografia e minerais do Brasil. Todos os filtros são opcionais, aceitam
+um valor ou uma lista e ignoram acento/maiúscula (`'mata atlantica'`, `'ceara'`).
+
+    from faker import Faker
+    from faker_geoscience.flora.pt_BR import Provider as FloraBR
+    from faker_geoscience.geography.pt_BR import Provider as GeographyBR
+    from faker_geoscience.minerals.pt_BR import Provider as MineralsBR
+
+    f = Faker()
+    for provider in (FloraBR, GeographyBR, MineralsBR):
+        f.add_provider(provider)
+
+    # Flora: filtros biome e region
+    f.plant_name()                                   # 'Pequizeiro'
+    f.plant_scientific_name(biome='Caatinga')        # 'Cereus jamacaru'
+    f.plant_family(region='Sul')                     # 'Arecaceae'
+    f.plant(biome='Cerrado', region='Centro-Oeste')  # dict completo
+
+    # Geografia: filtros region e state (UF ou nome)
+    f.mountain_name(state='CE')                      # 'Maciço de Baturité'
+    f.mountain(region='Sul')                         # dict com UFs e regiões
+
+    # Minerais: filtros category (gema, minério, industrial), region e state
+    f.gemstone_name(state='MG')                      # 'Topázio-imperial'
+    f.mineral(category='minério', region='Norte')    # dict com fórmula, Mohs...
+
+Biomas: Amazônia, Caatinga, Cerrado, Mata Atlântica, Pampa, Pantanal.
+Regiões: Norte, Nordeste, Centro-Oeste, Sudeste, Sul.
+
+Os dados ficam em `faker_geoscience/<módulo>/pt_BR/data.py`; para adicionar um
+registro basta incluir uma linha. Os conjuntos são curados para gerar dados de
+teste: valide com a [Flora e Funga do Brasil](https://floradobrasil.jbrj.gov.br),
+o IBGE ou o SGB antes de qualquer uso científico.
+
 ## Build
 
     python3 -m build
